@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <link rel="stylesheet" href="/style.css">
+    <meta charset="UTF-8">
+    <title>لیست Taskها</title>
+</head>
+<body>
+    <h1>لیست Taskهای شما</h1>
+
+    <p>
+        <a href="/add_task.html">ساخت Task جدید</a>
+    </p>
+
+    <pre id="task-list">در حال بارگذاری...</pre>
+
+    <script>
+        fetch("/tasks")
+            .then(res => res.text())
+            .then(text => {
+                document.getElementById("task-list").textContent = text;
+            })
+            .catch(err => {
+                document.getElementById("task-list").textContent = "خطا در دریافت Taskها";
+            });
+    </script>
+</body>
+</html>

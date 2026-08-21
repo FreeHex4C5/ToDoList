@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <link rel="stylesheet" href="/style.css">
+    <meta charset="UTF-8">
+    <title>مدیریت Taskها</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            direction: rtl;
+            padding: 20px;
+        }
+        .task {
+            border: 1px solid #aaa;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+        button {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>مدیریت Taskها</h1>
+
+    <p>
+        <a href="/add_task.html">ساخت Task جدید</a>
+    </p>
+
+    <div id="task-container">در حال بارگذاری...</div>
+
+    <script>
+        function loadTasks() {
+            fetch("/tasks")
+                .then(res => res.text())
+                .then(text => {
+                    const container = document.getElementById("task-container");
+
+                    if (text.trim() === "EMPTY") {
+                        container.textContent = "هیچ Taskی ثبت نشده است.";
+                        return;
+                    }
+
+                    const lines = text.trim().split("\n");
+                    container.innerHTML = "";
+
+                    lines.forEach(line => {
+                        const [id, title, desc, status] = line.split("|");
+
+                        const div = document.createElement("div");
+                        div.className = "task";
+
+                        div.innerHTML = `
+                            <strong>${title}</strong><br>
+                            توضیحات: ${desc}<br>
+                            وضعیت: ${status}<br><br>
+
+                            <button onclick="markDone(${id})">انجام‌شده</button>
+                            <button onclick="deleteTask(${id})">حذف</button>
+                            <button onclick="editTask(${id}, '${title}', '${desc}')">ویرایش</button>
+                        `;
+
+                        container.appendChild(div);
+                    });
+                });
+        }
+
+        function markDone(id) {
+            fetch("/done_task", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "id=" + id
+            })
+            .then(res => res.text())
+            .then(() => loadTasks());
+        }
+
+        function deleteTask(id) {
+            fetch("/delete_task", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "id=" + id
+            })
+            .then(res => res.text())
+            .then(() => loadTasks());
+        }
+
+        function editTask(id, oldTitle, oldDesc) {
+            const newTitle = prompt("عنوان جدید:", oldTitle);
+            if (!newTitle) return;
+
+            const newDesc = prompt("توضیحات جدید:", oldDesc);
+
+            fetch("/edit_task", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `id=${id}&title=${encodeURIComponent(newTitle)}&description=${encodeURIComponent(newDesc)}`
+            })
+            .then(res => res.text())
+            .then(() => loadTasks());
+        }
+
+        loadTasks();
+    </script>
+
+</body>
+</html>

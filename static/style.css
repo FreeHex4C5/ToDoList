@@ -1,0 +1,52 @@
+body {
+    font-family: "IRANSans", sans-serif;
+    direction: rtl;
+    background: #f7faff;
+    color: #333;
+    padding: 30px;
+}
+
+h1, h2 {
+    color: #2a4d7a;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #c9d7e8;
+    border-radius: 6px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    background: #ffffff;
+}
+
+button {
+    background: #dcecff;
+    border: 1px solid #a8c4e6;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #2a4d7a;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #cfe3ff;
+}
+
+.task {
+    background: #ffffff;
+    border: 1px solid #d0d8e8;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+a {
+    color: #2a4d7a;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
